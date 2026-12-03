@@ -148,7 +148,7 @@ $('#insert-frame').onchange=e=>change(d=>E.setFacadeFill(d,d.selected,e.target.c
 $('#bottom-toggle').onclick=()=>change(d=>{const g=E.calculate(d).sections.find(g=>g.n.id===d.selected);return E.setBottom(d,d.selected,!g.doorOpening);});
 $('#sash-kind').onchange=e=>change(d=>{E.find(d.tree,Number($('#hardware').dataset.node)).scissors=e.target.value==='transom'?'transom':'normal';});
 $('#quantity').onchange=e=>change(d=>{d.quantity=Number(e.target.value);});
-$('#facade-frame').onchange=e=>change(d=>{d.facadeFrame=e.target.checked;});
+$('#facade-frame').onchange=e=>change(d=>{d.facadeFrame=e.target.checked;if(d.facadeFrame&&d.type==='door'&&[14,24].includes(d.profile.threshold))d.profile.frame=43.5;});
 $('#door-leaves').onchange=e=>change(d=>E.setDoorLeaves(d,Number(e.target.value)));
 $('#working-side').onchange=e=>change(d=>{d.workingSide=e.target.value;});
 $('#passive-span').onchange=e=>change(d=>{d.passiveSpan=Number(e.target.value);});

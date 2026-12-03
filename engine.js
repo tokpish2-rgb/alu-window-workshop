@@ -84,7 +84,7 @@ function calculate(d){
   const inner=outer?{x:outer.x+p.sash,y:outer.y+p.sash,w:outer.w-2*p.sash,h:outer.h-2*p.sash}:r;
   const reference=outer||sashBounds;const g={n,r,outer,inner,reference,depth,hasSash:hasSash||n.sash};sections.push(g);
   if(inner.w<=2*p.bead||inner.h<=2*p.bead)errors.push('В секции недостаточно места для профилей и штапиков.');
-  if(outer){const role=n.leaf==='passive'?'sashZ':'sash';part(role,outer.w,2,'45°','Секция '+n.id+' · горизонтальный');part(role,outer.h,2,'45°','Секция '+n.id+' · вертикальный');if(d.type==='window')g.drives=drives(outer.w,outer.h,n.scissors);}
+  if(outer){const passive=d.type==='door'&&n.leaf==='passive';part('sash',outer.w,2,'45°','Секция '+n.id+' · горизонтальный');part('sash',outer.h,passive?1:2,'45°','Секция '+n.id+' · вертикальный');if(passive)part('sashZ',outer.h,1,'45°','Секция '+n.id+' · вертикальный штульп');if(d.type==='window')g.drives=drives(outer.w,outer.h,n.scissors);}
   if(n.axis){
    const v=n.axis==='v',pos=Number.isFinite(n.position)?n.position-(v?inner.x:inner.y):(v?inner.w:inner.h)*n.ratio;
    if(!Number.isFinite(pos)||pos<=0||pos>=(v?inner.w:inner.h))errors.push('Импост должен находиться между соседними профилями.');
