@@ -100,11 +100,11 @@ function draw(d,m){
  // Boundary rails and the door threshold use the same labels as internal profiles.
  if(d.type==='facade'){
   const spans=new Map();for(const g of m.sections){const key=g.leftBound+'|'+g.rightBound;if(!spans.has(key))spans.set(key,{x:g.inner.x,w:g.inner.w});}
-  for(const s of spans.values())profiles.push({x:ox+(s.x+s.w/2)*scale,y:oy+d.profile.frame*scale-11,text:fmt(s.w),v:false,start:ox+s.x*scale,end:ox+(s.x+s.w)*scale,desc:'Длина ригелей пролёта'});
+  for(const s of spans.values())profiles.push({x:ox+(s.x+s.w/2)*scale,y:oy+d.profile.frame*scale/2,text:fmt(s.w),v:false,fixed:true,start:ox+s.x*scale,end:ox+(s.x+s.w)*scale,desc:'Длина ригелей пролёта'});
  }
  if(door){const threshold=m.parts.find(p=>p.role==='threshold');if(threshold)profiles.push({x:(ox+rx)/2,y:bottom-11,text:fmt(threshold.length),v:false,start:ox+d.profile.frame*scale,end:rx-d.profile.frame*scale,desc:'Длина порога'});}
  // Lay out full-size profile numbers after all geometry and dimensions.
- for(const p of profiles){const length=Math.max(20,p.text.length*12*.58+8),half=length/2;let chosen=null;
+ for(const p of profiles){if(p.fixed){badge(p.x,p.y,p.text,{kind:'profile',desc:p.desc});continue;}const length=Math.max(20,p.text.length*12*.58+8),half=length/2;let chosen=null;
   const centre=p.v?p.y:p.x,low=p.start+half+2,high=p.end-half-2;
   const positions=[centre];for(let step=24;step<=Math.max(24,p.end-p.start);step+=24)positions.push(centre-step,centre+step);
   for(const cross of p.v?[0,-12,12]:[0,-24,-48,24]){for(const position of positions){if(low<=high&&(position<low||position>high))continue;const x=p.v?p.x+cross:position,y=p.v?position:p.y+cross,box={x:x-(p.v?11:half),y:y-(p.v?half:11),w:p.v?22:length,h:p.v?length:22};if(box.x<2||box.x+box.w>cw-2||box.y<2||overlaps(box))continue;chosen={x,y};break;}if(chosen)break;}
