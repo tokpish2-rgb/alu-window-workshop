@@ -102,7 +102,7 @@ function draw(d,m){
   const spans=new Map();for(const g of m.sections){const key=g.leftBound+'|'+g.rightBound;if(!spans.has(key))spans.set(key,{x:g.inner.x,w:g.inner.w});}
   for(const s of spans.values())profiles.push({x:ox+(s.x+s.w/2)*scale,y:oy+d.profile.frame*scale/2,text:fmt(s.w),v:false,fixed:true,start:ox+s.x*scale,end:ox+(s.x+s.w)*scale,desc:'Длина ригелей пролёта'});
  }
- if(door){const threshold=m.parts.find(p=>p.role==='threshold');if(threshold)profiles.push({x:(ox+rx)/2,y:bottom-11,text:fmt(threshold.length),v:false,start:ox+d.profile.frame*scale,end:rx-d.profile.frame*scale,desc:'Длина порога'});}
+ if(door){const threshold=m.parts.find(p=>p.role==='threshold');if(threshold){const x=(ox+rx)/2,tip=bottom-d.profile.threshold*scale/2;line(x,bottom+13,x,tip,'leader');sv('path',{d:`M ${x-3} ${tip+5} L ${x} ${tip} L ${x+3} ${tip+5}`,class:'leader'});badge(x,bottom+25,fmt(threshold.length),{kind:'profile',desc:'Длина порога'});}}
  // Lay out full-size profile numbers after all geometry and dimensions.
  for(const p of profiles){if(p.fixed){badge(p.x,p.y,p.text,{kind:'profile',desc:p.desc});continue;}const length=Math.max(20,p.text.length*12*.58+8),half=length/2;let chosen=null;
   const centre=p.v?p.y:p.x,low=p.start+half+2,high=p.end-half-2;
